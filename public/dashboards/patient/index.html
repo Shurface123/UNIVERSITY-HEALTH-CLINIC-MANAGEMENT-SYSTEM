@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Patient Dashboard - University Health Clinic">
+    <title>Patient Dashboard - University Health Clinic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+
+<body class="bg-gray-50">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="sidebar w-64 flex-shrink-0">
+            <div class="px-6 py-4">
+                <h2 class="text-xl font-bold text-white">🏥 Health Clinic</h2>
+            </div>
+
+            <nav class="mt-8">
+                <a href="#dashboard" class="sidebar-item active" onclick="showSection('dashboard')">
+                    <span>📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#appointments" class="sidebar-item" onclick="showSection('appointments')">
+                    <span>📅</span>
+                    <span>Appointments</span>
+                </a>
+                <a href="#medical-records" class="sidebar-item" onclick="showSection('medical-records')">
+                    <span>📋</span>
+                    <span>Medical Records</span>
+                </a>
+                <a href="#prescriptions" class="sidebar-item" onclick="showSection('prescriptions')">
+                    <span>💊</span>
+                    <span>Prescriptions</span>
+                </a>
+                <a href="#emergency-contacts" class="sidebar-item" onclick="showSection('emergency-contacts')">
+                    <span>🚨</span>
+                    <span>Emergency Contacts</span>
+                </a>
+                <a href="#profile" class="sidebar-item" onclick="showSection('profile')">
+                    <span>👤</span>
+                    <span>Profile</span>
+                </a>
+            </nav>
+
+            <div class="absolute bottom-0 w-64 p-6">
+                <button onclick="handleLogout()" class="btn btn-danger w-full">
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto">
+            <!-- Header -->
+            <header class="bg-white shadow-sm px-8 py-4">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-800">Patient Dashboard</h1>
+                        <p class="text-sm text-gray-600">Welcome back, <span class="user-name font-semibold"></span></p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <button onclick="loadNotifications()" class="relative">
+                            <span class="text-2xl">🔔</span>
+                            <span id="notificationBadge"
+                                class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
+                        </button>
+                        <div class="text-right">
+                            <p class="text-sm font-semibold user-email"></p>
+                            <p class="text-xs text-gray-500 user-role"></p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="section p-8">
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <div class="stats-card">
+                        <div class="stats-label">Upcoming Appointments</div>
+                        <div class="stats-value" id="upcomingCount">0</div>
+                        <p class="text-sm text-gray-500">Next 30 days</p>
+                    </div>
+                    <div class="stats-card">
+                        <div class="stats-label">Total Visits</div>
+                        <div class="stats-value" id="totalVisits">0</div>
+                        <p class="text-sm text-gray-500">All time</p>
+                    </div>
+                    <div class="stats-card">
+                        <div class="stats-label">Active Prescriptions</div>
+                        <div class="stats-value" id="activePrescriptions">0</div>
+                        <p class="text-sm text-gray-500">Currently active</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="card">
+                        <h3 class="text-lg font-bold mb-4">Quick Actions</h3>
+                        <div class="space-y-3">
+                            <button onclick="showSection('appointments')" class="btn btn-primary w-full">
+                                📅 Book New Appointment
+                            </button>
+                            <button onclick="showSection('medical-records')" class="btn btn-secondary w-full">
+                                📋 View Medical History
+                            </button>
+                            <button onclick="showSection('prescriptions')" class="btn btn-outline w-full">
+                                💊 View Prescriptions
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="text-lg font-bold mb-4">Recent Announcements</h3>
+                        <div id="announcementsList" class="space-y-3">
+                            <p class="text-gray-500 text-sm">Loading announcements...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appointments Section -->
+            <div id="appointments" class="section p-8 hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">My Appointments</h2>
+                    <button onclick="showBookingModal()" class="btn btn-primary">
+                        + Book Appointment
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div id="appointmentsList">
+                        <p class="text-gray-500">Loading appointments...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medical Records Section -->
+            <div id="medical-records" class="section p-8 hidden">
+                <h2 class="text-2xl font-bold mb-6">Medical Records</h2>
+                <div class="card">
+                    <div id="medicalRecordsList">
+                        <p class="text-gray-500">Loading medical records...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prescriptions Section -->
+            <div id="prescriptions" class="section p-8 hidden">
+                <h2 class="text-2xl font-bold mb-6">My Prescriptions</h2>
+                <div class="card">
+                    <div id="prescriptionsList">
+                        <p class="text-gray-500">Loading prescriptions...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emergency Contacts Section -->
+            <div id="emergency-contacts" class="section p-8 hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">Emergency Contacts</h2>
+                    <button onclick="showAddContactModal()" class="btn btn-primary">
+                        + Add Contact
+                    </button>
+                </div>
+                <div class="card">
+                    <div id="emergencyContactsList">
+                        <p class="text-gray-500">Loading emergency contacts...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div id="profile" class="section p-8 hidden">
+                <h2 class="text-2xl font-bold mb-6">My Profile</h2>
+                <div class="card">
+                    <div id="profileInfo">
+                        <p class="text-gray-500">Loading profile...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/assets/js/app.js"></script>
+    <script src="/assets/js/auth.js"></script>
+    <script>
+        // Check authentication
+        if (!checkAuth()) {
+            redirect('/auth/login.html');
+        }
+
+        // Section navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            document.getElementById(sectionId).classList.remove('hidden');
+
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.sidebar-item')?.classList.add('active');
+
+            // Load section data
+            loadSectionData(sectionId);
+        }
+
+        // Load section data
+        async function loadSectionData(sectionId) {
+            switch (sectionId) {
+                case 'appointments':
+                    await loadAppointments();
+                    break;
+                case 'medical-records':
+                    await loadMedicalRecords();
+                    break;
+                case 'prescriptions':
+                    await loadPrescriptions();
+                    break;
+                case 'emergency-contacts':
+                    await loadEmergencyContacts();
+                    break;
+                case 'profile':
+                    await loadProfile();
+                    break;
+            }
+        }
+
+        // Load appointments
+        async function loadAppointments() {
+            try {
+                const response = await API.get('/appointments/my-appointments.php');
+                const appointments = response.data.appointments || [];
+
+                const html = appointments.length > 0 ? `
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Doctor</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${appointments.map(apt => `
+                                <tr>
+                                    <td>${formatDate(apt.appointment_date)}</td>
+                                    <td>${formatTime(apt.appointment_time)}</td>
+                                    <td>${apt.staff_name}</td>
+                                    <td>${apt.appointment_type}</td>
+                                    <td>${getStatusBadge(apt.status)}</td>
+                                    <td>
+                                        ${apt.status === 'scheduled' ? `
+                                            <button onclick="cancelAppointment('${apt.id}')" class="text-red-600 hover:underline text-sm">
+                                                Cancel
+                                            </button>
+                                        ` : ''}
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                ` : '<p class="text-gray-500 text-center py-8">No appointments found</p>';
+
+                document.getElementById('appointmentsList').innerHTML = html;
+            } catch (error) {
+                showToast(error.message, 'error');
+            }
+        }
+
+        // Load notifications
+        async function loadNotifications() {
+            try {
+                const response = await API.get('/notifications/list.php?unread_only=true');
+                const count = response.data.unread_count || 0;
+
+                const badge = document.getElementById('notificationBadge');
+                if (count > 0) {
+                    badge.textContent = count;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            } catch (error) {
+                console.error('Failed to load notifications:', error);
+            }
+        }
+
+        // Load dashboard stats
+        async function loadDashboardStats() {
+            try {
+                const response = await API.get('/appointments/my-appointments.php');
+                const appointments = response.data.appointments || [];
+
+                const upcoming = appointments.filter(apt =>
+                    apt.status === 'scheduled' && new Date(apt.appointment_date) >= new Date()
+                ).length;
+
+                document.getElementById('upcomingCount').textContent = upcoming;
+            } catch (error) {
+                console.error('Failed to load stats:', error);
+            }
+        }
+
+        // Placeholder functions
+        function loadMedicalRecords() {
+            document.getElementById('medicalRecordsList').innerHTML =
+                '<p class="text-gray-500 text-center py-8">Medical records will be displayed here</p>';
+        }
+
+        function loadPrescriptions() {
+            document.getElementById('prescriptionsList').innerHTML =
+                '<p class="text-gray-500 text-center py-8">Prescriptions will be displayed here</p>';
+        }
+
+        function loadEmergencyContacts() {
+            document.getElementById('emergencyContactsList').innerHTML =
+                '<p class="text-gray-500 text-center py-8">Emergency contacts will be displayed here</p>';
+        }
+
+        function loadProfile() {
+            const user = getCurrentUser();
+            document.getElementById('profileInfo').innerHTML = `
+                <div class="space-y-4">
+                    <div>
+                        <label class="input-label">Email</label>
+                        <p class="text-gray-800">${user.email}</p>
+                    </div>
+                    <div>
+                        <label class="input-label">Role</label>
+                        <p class="text-gray-800">${user.role}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showBookingModal() {
+            showToast('Appointment booking modal would open here', 'info');
+        }
+
+        function showAddContactModal() {
+            showToast('Add contact modal would open here', 'info');
+        }
+
+        function cancelAppointment(id) {
+            if (confirm('Are you sure you want to cancel this appointment?')) {
+                showToast('Appointment cancellation functionality would execute here', 'info');
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUserDisplay();
+            loadDashboardStats();
+            loadNotifications();
+            setInterval(loadNotifications, 60000); // Check every minute
+        });
+    </script>
+</body>
+
+</html>

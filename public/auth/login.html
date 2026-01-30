@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login to University Health Clinic Management System">
+    <title>Login - University Health Clinic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+
+<body>
+    <div class="min-h-screen flex items-center justify-center p-4">
+        <div class="glass-card max-w-md w-full p-8">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gradient mb-2">Welcome Back</h1>
+                <p class="text-gray-600">Sign in to your account</p>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="mb-6">
+                    <label for="email" class="input-label">Email Address</label>
+                    <input type="email" id="email" name="email" class="input-field"
+                        placeholder="your.email@university.edu" required>
+                </div>
+
+                <div class="mb-6">
+                    <label for="password" class="input-label">Password</label>
+                    <input type="password" id="password" name="password" class="input-field"
+                        placeholder="Enter your password" required>
+                </div>
+
+                <div class="flex items-center justify-between mb-6">
+                    <label class="flex items-center">
+                        <input type="checkbox" class="mr-2">
+                        <span class="text-sm text-gray-600">Remember me</span>
+                    </label>
+                    <a href="/auth/forgot-password.html" class="text-sm text-blue-600 hover:underline">
+                        Forgot password?
+                    </a>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-full mb-4">
+                    Sign In
+                </button>
+
+                <div class="text-center">
+                    <p class="text-sm text-gray-600">
+                        Don't have an account?
+                        <a href="/auth/register.html" class="text-blue-600 hover:underline font-semibold">
+                            Register here
+                        </a>
+                    </p>
+                </div>
+            </form>
+
+            <div class="mt-8 pt-6 border-t border-gray-200 text-center">
+                <a href="/index.html" class="text-sm text-gray-600 hover:text-gray-800">
+                    ← Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="/assets/js/app.js"></script>
+    <script src="/assets/js/auth.js"></script>
+</body>
+
+</html>
